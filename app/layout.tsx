@@ -12,11 +12,9 @@ export const metadata: Metadata = {
   },
   description,
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    url: "/",
     siteName: "KLYNTAP",
     title,
     description,

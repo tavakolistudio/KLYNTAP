@@ -10,10 +10,12 @@ const navItems = [
   { href: "/#fiyat", label: "Fiyatlandırma" },
 ];
 
-const footerGroups = [
+type FooterItem = { label: string; href?: string; soon?: boolean };
+
+const footerGroups: { title: string; items: FooterItem[] }[] = [
   {
     title: "Ürünler",
-    links: [
+    items: [
       { href: "/urun/google-review", label: "Google Review" },
       { href: "/urun/instagram", label: "Instagram" },
       { href: "/urun/whatsapp", label: "WhatsApp" },
@@ -23,25 +25,25 @@ const footerGroups = [
   },
   {
     title: "Platform",
-    links: [
+    items: [
       { href: "/dashboard", label: "Panel" },
-      { href: "/dashboard", label: "Analizler" },
+      { label: "Analizler", soon: true },
       { href: "/urun/digital-business-card", label: "Dijital Profil" },
     ],
   },
   {
     title: "Şirket",
-    links: [
-      { href: "/", label: "Hakkımızda" },
+    items: [
+      { label: "Hakkımızda", soon: true },
       { href: "/#iletisim", label: "İletişim" },
     ],
   },
   {
     title: "Destek",
-    links: [
+    items: [
       { href: "/#sss", label: "Sık Sorulan Sorular" },
-      { href: "/#sss", label: "Kargo" },
-      { href: "/#sss", label: "İade" },
+      { label: "Kargo", soon: true },
+      { label: "İade", soon: true },
     ],
   },
 ];
@@ -127,11 +129,20 @@ export function Footer() {
             <p className="eyebrow">KLYNTAP / PHYSICAL → DIGITAL</p>
             <h2>İşletmeniz için NFC çözümlerini keşfedin.</h2>
           </div>
-          <div className="email">
-            <input aria-label="E-posta adresiniz" placeholder="E-posta adresiniz" />
-            <button className="button" type="button">
-              Bilgi Al
-            </button>
+          <div className="newsletter-form">
+            <form className="email" onSubmit={(event) => event.preventDefault()}>
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                aria-label="E-posta adresiniz"
+                placeholder="E-posta adresiniz"
+              />
+              <button className="button" type="submit" disabled aria-disabled="true">
+                Bilgi Al
+              </button>
+            </form>
+            <p className="preview-note">Önizleme aşamasındadır; e-posta kaydı henüz aktif değildir.</p>
           </div>
         </div>
         <div className="footer-cols">
@@ -143,9 +154,16 @@ export function Footer() {
             <div key={group.title}>
               <h4>{group.title}</h4>
               <ul>
-                {group.links.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href}>{link.label}</a>
+                {group.items.map((item) => (
+                  <li key={item.label}>
+                    {item.href ? (
+                      <a href={item.href}>{item.label}</a>
+                    ) : (
+                      <span className="footer-soon" aria-disabled="true">
+                        {item.label}
+                        {item.soon ? <small>Yakında</small> : null}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
