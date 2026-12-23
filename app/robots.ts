@@ -6,7 +6,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/dashboard", "/api", "/sepet", "/odeme"],
+      // Keep /api blocked. Do not Disallow HTML routes that emit noindex:
+      // crawlers must be able to fetch those pages to read the robots meta.
+      disallow: ["/api"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
